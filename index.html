@@ -4,7 +4,680 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YrrWinn</title>
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b0e14;
+    --gold: #d7b77a;
+    --gold-light: #f0d7a5;
+    --gold-dark: #9e7943;
+    --text: #f4f1eb;
+    --muted: #999ba5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(ellipse at 5% 20%, #44392338, transparent 40%),
+        radial-gradient(ellipse at 90% 65%, #173d3930, transparent 40%),
+        radial-gradient(ellipse at 45% 60%, #41233825, transparent 45%);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Header */
+
+.header {
+    width: 100%;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff0c;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-buttons a {
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.login {
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+}
+
+.register {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #17130d;
+}
+
+.auth-buttons a:hover {
+    transform: translateY(-3px);
+}
+
+/* Hero */
+
+.hero {
+    min-height: 790px;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-card {
+    width: 860px;
+    max-width: 100%;
+    min-height: 570px;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #191d22, #10121b);
+    border: 1px solid #d7b77a25;
+    box-shadow: 0 30px 100px #0006;
+}
+
+.hero-logo {
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-size: 35px;
+    border: 1px solid #d7b77a55;
+    background: #d7b77a12;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+.hero-card p {
+    max-width: 660px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 28px 0 40px;
+}
+
+.register-now {
+    min-width: 218px;
+    padding: 19px 30px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #17130d;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 8px 30px #b18b4c45;
+    transition: .3s;
+}
+
+.register-now:hover {
+    transform: translateY(-4px);
+}
+
+.register-now i {
+    margin-left: 10px;
+}
+
+.scroll {
+    margin-top: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    color: #777984;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.scroll i {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+/* Community */
+
+.community {
+    width: 100%;
+    max-width: 1280px;
+    margin: auto;
+    padding: 55px 20px 120px;
+}
+
+.community-box {
+    min-height: 350px;
+    padding: 55px 25px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #151921, #10121a);
+    border: 1px solid #d7b77a20;
+}
+
+.community-box h2 {
+    font-size: clamp(29px, 3.5vw, 43px);
+    margin-bottom: 20px;
+}
+
+.community-box p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.telegram-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 265px;
+    padding: 17px 30px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #d9c08e, #a9854e);
+    color: #19150f;
+    font-size: 17px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.telegram-btn:hover {
+    transform: translateY(-4px);
+}
+
+.telegram-btn i {
+    font-size: 22px;
+}
+
+/* Feature Cards */
+
+.features {
+    margin-top: 170px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.feature-card {
+    min-height: 218px;
+    padding: 36px;
+    border-radius: 20px;
+    background: #11141d;
+    border: 1px solid #d7b77a20;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #d7b77a66;
+}
+
+.feature-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.gold {
+    color: #d7b77a;
+    background: #d7b77a20;
+}
+
+.teal {
+    color: #42c8b6;
+    background: #42c8b620;
+}
+
+.orange {
+    color: #e5a34e;
+    background: #e5a34e20;
+}
+
+.pink {
+    color: #d77ba7;
+    background: #d77ba720;
+}
+
+.feature-card h3 {
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Secure Section */
+
+.secure {
+    padding: 145px 20px;
+    text-align: center;
+    background: linear-gradient(110deg, #292b2635, #38232d35, #19312c35);
+    border-top: 1px solid #ffffff08;
+    border-bottom: 1px solid #ffffff08;
+}
+
+.secure h2 {
+    font-size: clamp(36px, 4vw, 52px);
+    margin-bottom: 22px;
+}
+
+.secure p {
+    max-width: 850px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Footer */
+
+footer {
+    min-height: 230px;
+    padding: 48px 20px 30px;
+    text-align: center;
+    background: #090b10;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.footer-links a {
+    color: #999ba5;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+}
+
+.disclaimer {
+    max-width: 950px;
+    margin: auto;
+    color: #666a75;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.credit {
+    margin-top: 24px;
+    color: #858894;
+    font-size: 13px;
+}
+
+.credit span,
+.credit strong {
+    color: var(--gold-light);
+}
+
+/* Floating Widget */
+
+.floating-widget {
+    position: fixed;
+    right: 24px;
+    top: 43%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 13px;
+}
+
+.telegram-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #229ed9;
+    color: white;
+    font-size: 27px;
+    box-shadow: 0 8px 28px #229ed955;
+    transition: .3s;
+}
+
+.telegram-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Gift Button */
+
+.gift-button {
+    width: 258px;
+    min-height: 106px;
+    padding: 13px;
+    border: 1px solid #ffffff66;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    cursor: pointer;
+    color: #211a10;
+    background: linear-gradient(135deg, #f0d7a5, #c19a5c);
+    box-shadow: 0 8px 34px #c19a5c55;
+    transition: .3s;
+}
+
+.gift-button:hover {
+    transform: translateX(-5px);
+}
+
+.gift-icon {
+    flex: 0 0 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #33271688;
+    border-radius: 14px;
+    font-size: 25px;
+    background: #ffffff20;
+}
+
+.gift-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.gift-text small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.gift-text strong {
+    font-size: 15px;
+    line-height: 1.05;
+    letter-spacing: .7px;
+}
+
+.gift-text em {
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.gift-arrow {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #33271620;
+    font-size: 11px;
+}
+
+/* Gift Popup */
+
+.gift-panel {
+    width: 258px;
+    padding: 18px;
+    border: 1px solid #d7b77a66;
+    border-radius: 15px;
+    background: #151923;
+    box-shadow: 0 15px 40px #0008;
+}
+
+.gift-panel h3 {
+    color: var(--gold-light);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.gift-panel input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    color: white;
+    outline: none;
+    border: 1px solid #414552;
+    border-radius: 8px;
+    background: #0d1119;
+    margin-bottom: 10px;
+}
+
+.gift-panel input:focus {
+    border-color: var(--gold);
+}
+
+.gift-panel button {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #17130d;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+}
+
+.gift-panel p {
+    color: var(--gold-light);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+
+    .header {
+        height: 72px;
+        padding: 0 16px;
+    }
+
+    .logo {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .auth-buttons {
+        gap: 7px;
+    }
+
+    .auth-buttons a {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 690px;
+        padding: 35px 16px;
+    }
+
+    .hero-card {
+        min-height: 500px;
+        padding: 40px 20px;
+        border-radius: 23px;
+    }
+
+    .hero-logo {
+        width: 76px;
+        height: 76px;
+        font-size: 28px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-card p {
+        font-size: 15px;
+        margin: 22px 0 30px;
+    }
+
+    .register-now {
+        min-width: 190px;
+        padding: 17px 25px;
+        font-size: 15px;
+    }
+
+    .community {
+        padding: 35px 16px 75px;
+    }
+
+    .community-box {
+        padding: 42px 18px;
+    }
+
+    .community-box p {
+        font-size: 14px;
+    }
+
+    .telegram-btn {
+        min-width: 220px;
+        padding: 15px;
+        font-size: 15px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 80px;
+    }
+
+    .feature-card {
+        min-height: 185px;
+        padding: 27px;
+    }
+
+    .feature-card h3 {
+        font-size: 18px;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+    }
+
+    .secure {
+        padding: 100px 20px;
+    }
+
+    .secure p {
+        font-size: 14px;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+
+    .footer-links a {
+        font-size: 12px;
+    }
+
+    .disclaimer {
+        font-size: 10px;
+    }
+
+    .floating-widget {
+        right: 10px;
+        top: auto;
+        bottom: 18px;
+        gap: 9px;
+    }
+
+    .telegram-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+    }
+
+    .gift-button {
+        width: 218px;
+        min-height: 88px;
+        padding: 10px;
+        gap: 9px;
+    }
+
+    .gift-icon {
+        flex-basis: 43px;
+        height: 43px;
+        font-size: 21px;
+    }
+
+    .gift-text strong {
+        font-size: 13px;
+    }
+
+    .gift-panel {
+        width: 218px;
+    }
+}
+    </style>
 </head>
 <body>
   <!-- Header -->
